@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方木家居 · 品牌画册</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter','Noto Sans SC',-apple-system,sans-serif;
+  color: #1A1612; background: #F5F2EC;
+  -webkit-font-smoothing: antialiased;
+}
+.brand-wrap { max-width: 960px; margin: 0 auto; }
+.page {
+  min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 60px; position: relative; overflow: hidden;
+}
+.cover { align-items: center; text-align: center; justify-content: center; }
+.cover-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(184,149,106,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(184,149,106,0.06) 1px,transparent 1px);
+  background-size: 60px 60px; pointer-events: none;
+}
+.cover-watermark {
+  position: absolute; z-index: 1; top: 40px; right: 40px; width: 335px; height: 180px; opacity: 0.15;
+}
+.cover-watermark img { width: 100%; height: 100%; object-fit: contain; }
+.cover-logo-type { position: relative; z-index: 2; font-size: 120px; font-weight: 700; letter-spacing: 24px; line-height: 1; color: #1A1612; margin-bottom: 20px; }
+.cover .subtitle { position: relative; z-index:2; font-size:14px; font-weight:300; letter-spacing:12px; color:#B8956A; text-transform:uppercase; margin-bottom:60px; }
+.cover .divider { width:40px; height:2px; background:#B8956A; margin:0 auto 60px; position:relative; z-index:2; }
+.cover .tagline { position:relative; z-index:2; font-size:18px; font-weight:300; color:#544E46; letter-spacing:6px; }
+.page-surface { background: #EDE8E0; }
+.split-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.image-block { aspect-ratio: 4/5; background: #E5DED4; position: relative; overflow: hidden; }
+.image-block::after { content:''; position:absolute; inset:0; border:1px solid rgba(184,149,106,0.3); pointer-events:none; }
+.image-block img { width:100%; height:100%; object-fit:cover; display:block; }
+.section-label { font-size:11px; letter-spacing:8px; color:#B8956A; text-transform:uppercase; margin-bottom:20px; font-weight:500; }
+h2 { font-size:42px; font-weight:700; line-height:1.15; margin-bottom:40px; color:#1A1612; letter-spacing:-.5px; }
+.content-text { font-size:15px; color:#544E46; line-height:2; font-weight:300; }
+.content-text strong { color:#1A1612; font-weight:500; }
+.stats-bar { display:flex; gap:60px; margin-top:40px; padding-top:20px; border-top:1px solid rgba(184,149,106,0.2); justify-content: center; }
+.stat { text-align: center; }
+.stat h3 { font-size:26px; font-weight:700; color:#1A1612; line-height:1; }
+.stat p { font-size:11px; color:#544E46; letter-spacing:4px; margin-top:2px; }
+.phil-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(184,149,106,0.2); }
+.phil-cell { background:#F5F2EC; padding:60px 30px; text-align:center; }
+.phil-number { font-size:72px; font-weight:700; color:rgba(184,149,106,0.2); line-height:1; margin-bottom:20px; }
+.phil-cell h4 { font-size:18px; color:#1A1612; margin-bottom:20px; letter-spacing:4px; }
+.phil-cell p { font-size:13px; color:#544E46; line-height:1.8; }
+.process-list { margin-top:40px; }
+.process-item { display:flex; align-items:flex-start; gap:20px; padding:20px 0; border-bottom:1px solid rgba(184,149,106,0.2); }
+.process-num { font-size:32px; font-weight:700; color:#B8956A; line-height:1; min-width:48px; }
+.process-item h5 { font-size:16px; color:#1A1612; margin-bottom:4px; font-weight:500; }
+.process-item p { font-size:13px; color:#544E46; line-height:1.6; }
+.quote-page { align-items:center; text-align:center; }
+.quote-text { font-size:28px; font-weight:300; line-height:1.8; color:#1A1612; }
+.quote-text em { font-style:normal; color:#B8956A; }
+.back-cover { align-items:center; text-align:center; }
+.back-cover h2 { font-size:64px; letter-spacing:16px; color:#1A1612; margin-bottom:0; }
+.back-cover .info { font-size:14px; color:#544E46; letter-spacing:3px; margin-bottom:4px; }
+.back-cover .divider { width:40px; height:2px; background:#B8956A; margin:0 auto 40px; }
+
+/* 图片页面 - 全屏撑满 */
+.img-wrap { width: 100%; }
+.img-page {
+  width: 100vw; height: 100vh; position: relative;
+  overflow: hidden; box-sizing: border-box;
+  margin-left: calc(-50vw + 50%);
+  border-left: 8px solid #B8956A; border-right: 8px solid #B8956A;
+  border-top: 4px solid #B8956A; border-bottom: 8px solid #B8956A;
+}
+.img-page > img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.img-logo {
+  position: absolute; top: 20px; right: 20px; width: 149px; height: 80px; opacity: 0.15; z-index: 2; pointer-events: none;
+}
+.img-logo img { width: 100%; height: 100%; object-fit: contain; }
+.double-page {
+  display: flex; flex-direction: row;
+  width: 100vw; height: 100vh; box-sizing: border-box;
+  margin-left: calc(-50vw + 50%);
+  border-left: 8px solid #B8956A; border-right: 8px solid #B8956A;
+  border-top: 4px solid #B8956A; border-bottom: 8px solid #B8956A;
+}
+.d-left, .d-right {
+  flex: 1; height: 100%; position: relative; overflow: hidden;
+}
+.d-left img, .d-right img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.d-line {
+  width: 6px; background: #B8956A; flex-shrink: 0; align-self: stretch;
+}
+.img-label {
+  position: absolute; bottom: 20px; left: 20px;
+  font-size: 12px; letter-spacing: 2px; color: #B8956A;
+  background: rgba(245,242,236,0.9); padding: 6px 14px;
+  z-index: 3; pointer-events: none; font-weight: 400;
+}
+.d-left .img-logo { right: 20px; left: auto; }
+.d-right .img-logo { right: 20px; left: auto; }
+
+@media(max-width:768px){
+  .page{padding:40px 20px} .split-layout{grid-template-columns:1fr}
+  .phil-row{grid-template-columns:1fr}
+  .cover-logo-type{font-size:60px;letter-spacing:12px} h2{font-size:28px}
+}
+</style>
+</head>
+<body><div class="brand-wrap">
+
+<section class="page cover">
+<div class="cover-grid"></div>
+<div class="cover-watermark"><img src="商标2.png" alt=""></div>
+<div class="cover-logo-type">方木</div>
+<p class="subtitle">Fangmu Home · Established 1997</p>
+<div class="divider"></div>
+<p class="tagline">精工 · 克制 · 本真</p>
+</section>
+
+<section class="page quote-page">
+<p class="quote-text">拒绝过度装饰，<br>剥离<em>繁杂形式</em>。<br>回归家的本真温度，<br>让一屋一室容纳<br><em>日常烟火</em>与<em>岁月从容</em>。</p>
+</section>
+
+<section class="page page-surface">
+<div class="split-layout">
+<div class="image-block"><img src="门面.jpg" alt="门面"></div>
+<div>
+  <p class="section-label">About</p>
+  <h2>27年<br>只做一件事</h2>
+  <p class="content-text">温州方木家居有限公司创办于<strong>1997年</strong>，总部位于浙江省温州市平阳万全家具园区，占地面积达<strong>15,000平方米</strong>。方木家居是一家专于研发、制造、销售及售后于一体的高品质实力派企业。</p>
+  <p class="content-text" style="margin-top:20px">秉持「<strong>材质为本，设计为魂</strong>」的理念，严选全球优质原料，精工打磨每一件产品。</p>
+  <div class="stats-bar">
+    <div class="stat"><h3>1997</h3><p>始创年份</p></div>
+    <div class="stat"><h3>72+</h3><p>工序标准</p></div>
+  </div>
+</div></div>
+</section>
+
+<section class="page">
+<div style="text-align:center;margin-bottom:60px"><p class="section-label">Philosophy</p><h2 style="margin:0">方木之道</h2></div>
+<div class="phil-row">
+<div class="phil-cell"><div class="phil-number">01</div><h4>诚信</h4><p>以诚立身，以信致远。对每一件产品负责，对每一位客户坦诚。</p></div>
+<div class="phil-cell"><div class="phil-number">02</div><h4>创新</h4><p>从材料到工艺，从设计到体验，永不停歇地探索边界。</p></div>
+<div class="phil-cell"><div class="phil-number">03</div><h4>务实</h4><p>不做虚浮装饰，只做经得起时间考验的好产品。</p></div></div>
+</section>
+
+</div><div class="img-wrap">
+  <div class="img-page" style="border-top: 8px solid #B8956A; border-bottom: 8px solid #B8956A; border-left: 8px solid #B8956A; border-right: 8px solid #B8956A;"><div class="img-label">fmsf01</div><img src="方木家居/客厅1/fmsf01.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf02</div><img src="方木家居/客厅1/fmsf02.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf03</div><img src="方木家居/客厅1/fmsf03.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf04</div><img src="方木家居/客厅1/fmsf04.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf05</div><img src="方木家居/客厅1/fmsf05.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf06</div><img src="方木家居/客厅1/fmsf06.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf07</div><img src="方木家居/客厅1/fmsf07.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf08</div><img src="方木家居/客厅1/fmsf08.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf09</div><img src="方木家居/客厅1/fmsf09.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf10</div><img src="方木家居/客厅1/fmsf10.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf11</div><img src="方木家居/客厅1/fmsf11.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf12</div><img src="方木家居/客厅1/fmsf12.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf13</div><img src="方木家居/客厅1/fmsf13.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf14</div><img src="方木家居/客厅1/fmsf14.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf15</div><img src="方木家居/客厅1/fmsf15.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf16</div><img src="方木家居/客厅1/fmsf16.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf17</div><img src="方木家居/客厅2/fmsf17.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf18</div><img src="方木家居/客厅2/fmsf18.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf19</div><img src="方木家居/客厅2/fmsf19.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf20</div><img src="方木家居/客厅2/fmsf20.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf21</div><img src="方木家居/客厅2/fmsf21.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf22</div><img src="方木家居/客厅2/fmsf22.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf23</div><img src="方木家居/客厅2/fmsf23.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf24</div><img src="方木家居/客厅1/fmsf24.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf25</div><img src="方木家居/客厅2/fmsf25.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf26</div><img src="方木家居/客厅2/fmsf26.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf27</div><img src="方木家居/客厅2/fmsf27.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf28</div><img src="方木家居/客厅2/fmsf28.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf29</div><img src="方木家居/客厅2/fmsf29.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf30</div><img src="方木家居/客厅2/fmsf30.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf31</div><img src="方木家居/客厅2/fmsf31.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf32</div><img src="方木家居/客厅2/fmsf32.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf33</div><img src="方木家居/客厅2/fmsf33.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf34</div><img src="方木家居/客厅1/fmsf34.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmsf35</div><img src="方木家居/客厅1/fmsf35.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz01</div><img src="餐厅搭配/fmcz01.jpg"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz02</div><img src="餐厅搭配/fmcz02.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz03</div><img src="餐厅搭配/fmcz03.jpg"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz04</div><img src="餐厅搭配/fmcz04.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz05</div><img src="餐厅搭配/fmcz05.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz06</div><img src="餐厅搭配/fmcz06.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz07</div><img src="餐厅搭配/fmcz07.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz08</div><img src="餐厅搭配/fmcz08.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz09</div><img src="餐厅搭配/fmcz09.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz10</div><img src="餐厅搭配/fmcz10.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz11</div><img src="餐厅搭配/fmcz11.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz12</div><img src="餐厅搭配/fmcz12.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz13</div><img src="餐厅搭配/fmcz13.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz14</div><img src="餐厅搭配/fmcz14.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmcz15</div><img src="餐厅搭配/fmcz15.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc01</div><img src="卧室/fmc01.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc02</div><img src="卧室/fmc02.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc03</div><img src="卧室/fmc03.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc04</div><img src="卧室/fmc04.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc05</div><img src="卧室/fmc05.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc06</div><img src="卧室/fmc06.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc07</div><img src="卧室/fmc07.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc08</div><img src="卧室/fmc08.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc09</div><img src="卧室/fmc09.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc10</div><img src="卧室/fmc10.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc11</div><img src="卧室/fmc11.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc12</div><img src="卧室/fmc12.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc13</div><img src="卧室/fmc13.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc14</div><img src="卧室/fmc14.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc15</div><img src="卧室/fmc15.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc16</div><img src="卧室/fmc16.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc17</div><img src="卧室/fmc17.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc18</div><img src="卧室/fmc18.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc19</div><img src="卧室/fmc19.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc20</div><img src="卧室/fmc20.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page"><div class="img-label">fmc21</div><img src="卧室/fmc21.png"><div class="img-logo"><img src="商标2.png"></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmdry01</div><img src="单人沙发/fmdry01.png"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmdry02</div><img src="单人沙发/fmdry02.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmdry03</div><img src="单人沙发/fmdry03.png"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmdry04</div><img src="单人沙发/fmdry04.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmdry05</div><img src="单人沙发/fmdry05.jpg"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmdry06</div><img src="单人沙发/fmdry06.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmdry07</div><img src="单人沙发/fmdry07.png"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmdry08</div><img src="单人沙发/fmdry08.jpg"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmdry09</div><img src="单人沙发/fmdry09.jpg"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmdry10</div><img src="单人沙发/fmdry10.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmbgy01</div><img src="办公/fmbgy01.png"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmbgy02</div><img src="办公/fmbgy02.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmbgy03</div><img src="办公/fmbgy03.png"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmbgy04</div><img src="办公/fmbgy04.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmbgy05</div><img src="办公/fmbgy05.png"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmbgy06</div><img src="办公/fmbgy06.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmbgy07</div><img src="办公/fmbgy07.png"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmbgy08</div><img src="办公/fmbgy08.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmbgy09</div><img src="办公/fmbgy09.png"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmbgy10</div><img src="办公/fmbgy10.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmbgy11</div><img src="办公/fmbgy11.png"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmbgy12</div><img src="办公/fmbgy12.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmctg01</div><img src="柜子/fmctg01.png"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmctg02</div><img src="柜子/fmctg02.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmctg03</div><img src="柜子/fmctg03.png"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmctg04</div><img src="柜子/fmctg04.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page"><div class="d-left"><div class="img-label">fmctg05</div><img src="柜子/fmctg05.png"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmctg06</div><img src="柜子/fmctg06.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+  <div class="img-page double-page" style="border-top: 4px solid #B8956A; border-bottom: 8px solid #B8956A; border-left: 8px solid #B8956A; border-right: 8px solid #B8956A;"><div class="d-left"><div class="img-label">fmctg07</div><img src="柜子/fmctg07.png"><div class="img-logo"><img src="商标2.png"></div></div><div class="d-line"></div><div class="d-right"><div class="img-label">fmctg08</div><img src="柜子/fmctg08.png"><div class="img-logo"><img src="商标2.png"></div></div></div>
+</div>
+<div class="brand-wrap">
+
+<section class="page page-surface">
+<div style="text-align:center;margin-bottom:60px"><p class="section-label">Craftsmanship</p><h2 style="margin:0">工艺密码</h2></div>
+<div class="process-list" style="max-width:700px;margin:0 auto">
+<div class="process-item"><span class="process-num">01</span><div><h5>全球严选木料</h5><p>北美白橡、东南亚柚木，只有通过12项检测标准的木材才能进入方木车间。</p></div></div>
+<div class="process-item"><span class="process-num">02</span><div><h5>全球顶尖面料</h5><p>甄选进口头层牛皮、高密度雪尼尔等面料，兼具奢华触感与耐用性能。</p></div></div>
+<div class="process-item"><span class="process-num">03</span><div><h5>72道精工工序</h5><p>从开料到组装，从打磨到涂装，每一道工序都设立独立质检节点。</p></div></div>
+<div class="process-item"><span class="process-num">04</span><div><h5>全链路品控</h5><p>每件产品出厂前经过9项力学测试、5项环保检测，确保零妥协。</p></div></div>
+<div class="process-item"><span class="process-num">05</span><div><h5>终身服务承诺</h5><p>方木产品提供结构件终身质保，因为我们相信它能用一辈子。</p></div></div>
+</div>
+</section>
+
+<section class="page back-cover">
+<h2>方木</h2>
+<p class="info">温州方木家居有限公司</p>
+<p class="info">浙江省温州市平阳万全家具园区</p>
+<p class="info" style="margin-bottom:60px">18958952444</p>
+<div class="divider"></div>
+<p class="info" style="opacity:.6">材质为本 · 设计为魂</p>
+</section>
+
+</div>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
